@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Student Task Manager</h1>
+        <p>Manage your academic tasks easily</p>
+
+        <div class="task-form">
+            <h2>Create New Task</h2>
+
+            <input type="number" id="taskId"
+                placeholder="Enter Task ID">
+
+            <input type="text" id="taskName"
+                placeholder="Enter Task Name">
+
+            <button onclick="addTask()">Add Task</button>
+        </div>
+
+        <div class="task-list">
+            <h2>Available Tasks</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task ID</th>
+                        <th>Task Name</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="taskTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
