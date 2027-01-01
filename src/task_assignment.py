@@ -5,8 +5,7 @@ VALID_PRIORITIES = ["High", "Medium", "Low"]
 
 
 def assign_task(task_id, student_name):
-
-    if not task_id or not student_name.strip():
+    if not task_id.strip() or not student_name.strip():
         print("Task ID and Student Name cannot be empty.")
         return
 
@@ -23,7 +22,44 @@ def assign_task(task_id, student_name):
 
     assignments.append(assignment)
     print("Task assigned successfully!")
-   
+
+
+def set_priority(task_id, priority):
+    if priority not in VALID_PRIORITIES:
+        print("Invalid priority! Choose High, Medium, or Low.")
+        return
+
+    for assignment in assignments:
+        if assignment["task_id"] == task_id:
+            assignment["priority"] = priority
+            print("Task priority updated successfully!")
+            return
+
+    print("Task assignment not found.")
+
+
+def view_assignments():
+    if not assignments:
+        print("No task assignments available.")
+        return
+
+    print("\nTask Assignments:")
+
+    priority_order = {"High": 1, "Medium": 2, "Low": 3}
+
+    sorted_assignments = sorted(
+        assignments,
+        key=lambda x: priority_order[x["priority"]]
+    )
+
+    for assignment in sorted_assignments:
+        print(
+            "Task ID:", assignment["task_id"],
+            "| Student:", assignment["student_name"],
+            "| Priority:", assignment["priority"]
+        )
+
+
 while True:
     print("\n===== Student Task Management =====")
     print("1. Assign Task")
